@@ -8,6 +8,10 @@ export function buildApiUrl(resource) {
   return `${apiBaseUrl}/${resource}/`
 }
 
+export function resolveApiUrl(resourceOrUrl) {
+  return resourceOrUrl.startsWith('http') ? resourceOrUrl : buildApiUrl(resourceOrUrl)
+}
+
 export function normalizeCollectionResponse(payload) {
   if (Array.isArray(payload)) {
     return payload
@@ -20,7 +24,7 @@ export function normalizeCollectionResponse(payload) {
 }
 
 export async function fetchCollection(resource) {
-  const response = await fetch(buildApiUrl(resource))
+  const response = await fetch(resolveApiUrl(resource))
 
   if (!response.ok) {
     throw new Error(`${resource} request failed with ${response.status}`)

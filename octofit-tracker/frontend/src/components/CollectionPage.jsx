@@ -13,7 +13,8 @@ function formatValue(value) {
   return String(value)
 }
 
-function CollectionPage({ resource, title, description, fields }) {
+function CollectionPage({ resource, endpoint, title, description, fields }) {
+  const apiEndpoint = endpoint ?? buildApiUrl(resource)
   const [items, setItems] = useState([])
   const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
@@ -23,7 +24,7 @@ function CollectionPage({ resource, title, description, fields }) {
 
     async function loadItems() {
       try {
-        const collection = await fetchCollection(resource)
+        const collection = await fetchCollection(apiEndpoint)
 
         if (isMounted) {
           setItems(collection)
@@ -42,7 +43,7 @@ function CollectionPage({ resource, title, description, fields }) {
     return () => {
       isMounted = false
     }
-  }, [resource])
+  }, [apiEndpoint])
 
   return (
     <section className="resource-view" aria-labelledby={`${resource}-title`}>
@@ -52,7 +53,7 @@ function CollectionPage({ resource, title, description, fields }) {
           <h1 id={`${resource}-title`}>{title}</h1>
           <p>{description}</p>
         </div>
-        <code>{buildApiUrl(resource)}</code>
+        <code>{apiEndpoint}</code>
       </div>
 
       {status === 'loading' && <p className="status-message">Loading {title.toLowerCase()}...</p>}
