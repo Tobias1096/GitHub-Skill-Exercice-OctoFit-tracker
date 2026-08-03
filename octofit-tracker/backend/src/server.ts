@@ -10,11 +10,12 @@ const baseUrl = codespaceName
   : `http://localhost:${port}`;
 
 app.use(express.json());
-app.use('/api', apiRoutes);
 
 app.get('/api/health', (_req, res) => {
   res.status(200).json({ status: 'ok', baseUrl });
 });
+
+app.use('/api', apiRoutes);
 
 app.use((error: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error('API error:', error);

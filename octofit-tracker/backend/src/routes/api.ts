@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
 import Activity from '../models/Activity';
 import LeaderboardEntry from '../models/LeaderboardEntry';
 import Team from '../models/Team';
@@ -6,6 +7,15 @@ import User from '../models/User';
 import Workout from '../models/Workout';
 
 const router = Router();
+
+router.use((_req, res, next) => {
+  if (mongoose.connection.readyState !== 1) {
+    res.status(503).json({ error: 'Database unavailable' });
+    return;
+  }
+
+  next();
+});
 
 router.get('/users/', async (_req, res, next) => {
   try {
