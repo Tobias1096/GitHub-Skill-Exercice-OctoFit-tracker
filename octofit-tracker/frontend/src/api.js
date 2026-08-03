@@ -24,10 +24,20 @@ export function normalizeCollectionResponse(payload) {
 }
 
 export async function fetchCollection(resource) {
-  const response = await fetch(resolveApiUrl(resource))
+  const apiUrl = resolveApiUrl(resource)
+  const response = await fetch(apiUrl)
 
   if (!response.ok) {
-    throw new Error(`${resource} request failed with ${response.status}`)
+    let message = `Request failed with ${response.status}`
+
+    try {
+      const payload = await response.json()
+      message = payload.error ?? message
+    } catch {
+      message = response.statusText || message
+    }
+
+    throw new Error(`${message}: ${apiUrl}`)
   }
 
   return normalizeCollectionResponse(await response.json())
