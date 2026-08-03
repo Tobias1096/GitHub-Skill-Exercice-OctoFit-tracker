@@ -1,0 +1,81 @@
+:root {
+  --accent: #1f7a5b;
+  --bg: #f7f6ef;
+  --border: #d9d5c8;
+  --border-soft: #ebe7dc;
+  --card: #ffffff;
+  --muted: #6f766e;
+  --panel: #eeeadf;
+  --surface: #fbfaf5;
+  --text: #4e554d;
+  --text-h: #1e2b22;
+  --mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  --sans: 'Aptos', 'Segoe UI', sans-serif;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-synthesis: none;
+  font-weight: 400;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  color: var(--text-h);
+  font-size: 40px;
+  font-weight: 750;
+  letter-spacing: 0;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+p {
+  margin-bottom: 0;
+}
+
+code {
+  background: #e4dfd1;
+  border-radius: 6px;
+  color: var(--text-h);
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 4px 7px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@media (max-width: 780px) {
+  h1 {
+    font-size: 32px;
+  }
+}
